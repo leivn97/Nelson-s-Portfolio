@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>[Case study title] | Nelson's Portfolio</title>
+<meta name="description" content="[One sentence: what the app is and who it is for.]">
+<meta name="theme-color" content="#FFC83D">
+<meta property="og:type" content="article">
+<meta property="og:title" content="[Case study title] | Nelson's Portfolio">
+<meta property="og:description" content="[One sentence: what the app is and who it is for.]">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="page">
+
+<nav class="site-nav" aria-label="Main">
+  <a class="site-nav__brand" href="index.html">[YOUR NAME]</a>
+  <div class="site-nav__links">
+    <a class="nl" href="index.html">Home</a>
+    <a class="nl" href="case-studies.html" aria-current="page">Case studies</a>
+    <a class="nl" href="#contact">Contact</a>
+  </div>
+</nav>
+
+<main class="detail">
+  <div class="crumbs"><a href="index.html">Home</a> / <a href="case-studies.html">Case studies</a> / [Project name]</div>
+  <h1 class="detail__title">[Case study title]</h1>
+  <a class="back" href="case-studies.html">&larr; Back to case studies</a>
+
+  <section class="summary" aria-label="Summary">
+    <p class="summary__text">[One sentence: what the app is and who it is for.]</p>
+    <!-- Screen recording, 10 to 15 seconds: scan to album.
+         Put your files in the assets folder with these names, or change the names here.
+         Keep the MP4 under about 10 MB so it loads fast. -->
+    <div class="video-frame">
+      <video autoplay muted loop playsinline controls preload="metadata" poster="assets/scan-demo-poster.jpg" aria-label="Screen recording of scanning a record and landing on the album">
+        <source src="assets/scan-demo.mp4" type="video/mp4">
+        Your browser does not support video.
+      </video>
+    </div>
+  </section>
+
+  <section class="block block--text block--first" aria-labelledby="overview-h">
+    <h2 class="block__title" id="overview-h">Overview</h2>
+    <p class="block__lead">[Lead: what the application is, in one or two sentences.]</p>
+    <p class="block__body">[Body: what it does, who it is for, and why you built it.]</p>
+  </section>
+
+  <section class="block block--text" aria-labelledby="problem-h">
+    <h2 class="block__title" id="problem-h">Problem</h2>
+    <p class="block__lead">[Lead: the antique shop moment, in one or two sentences.]</p>
+    <p class="block__body">[Body: what happened, what was frustrating, and why a barcode scan fixes it. Keep it short.]</p>
+  </section>
+
+  <section class="block block--roomy" aria-labelledby="flow-h">
+    <h2 class="block__title" id="flow-h">Flow</h2>
+    <!-- To add a real screenshot, replace the text inside each .slot with:
+         <img src="assets/flow-home.png" alt="Home screen of the app"> -->
+    <div class="flow">
+      <figure class="figure">
+        <div class="slot">Home screen</div>
+        <figcaption><strong>Home.</strong> [One-line caption.]</figcaption>
+      </figure>
+      <figure class="figure">
+        <div class="slot">Scanner screen</div>
+        <figcaption><strong>Scanner.</strong> [One-line caption.]</figcaption>
+      </figure>
+      <figure class="figure">
+        <div class="slot">Album screen</div>
+        <figcaption><strong>Album.</strong> [One-line caption.]</figcaption>
+      </figure>
+    </div>
+    <details class="disclosure">
+      <summary>Tracklist (expanded): click to open</summary>
+      <div class="disclosure__body">
+        <div class="tracklist">
+          <h3 class="tracklist__title">Side A</h3>
+          <ul class="tracklist__list">
+            <li>[Track 1]</li>
+            <li>[Track 2]</li>
+            <li>[Track 3]</li>
+          </ul>
+        </div>
+        <div class="tracklist">
+          <h3 class="tracklist__title">Side B</h3>
+          <ul class="tracklist__list">
+            <li>[Track 4]</li>
+            <li>[Track 5]</li>
+            <li>[Track 6]</li>
+          </ul>
+        </div>
+      </div>
+    </details>
+  </section>
+
+  <section class="block block--roomy" aria-labelledby="decisions-h">
+    <h2 class="block__title" id="decisions-h">Decisions</h2>
+    <div class="decisions">
+      <div class="decision">
+        <h3 class="decision__title">Tracks grouped by Side A and B</h3>
+        <p class="decision__text">[Why: it mirrors how a record is actually played.]</p>
+      </div>
+      <div class="decision">
+        <h3 class="decision__title">Details collapsed by default</h3>
+        <p class="decision__text">[Why: the listen buttons stay easy to reach.]</p>
+      </div>
+      <div class="decision">
+        <h3 class="decision__title">[Third choice, optional]</h3>
+        <p class="decision__text">[Why you made it.]</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" aria-labelledby="status-h">
+    <h2 class="block__title" id="status-h">Status and next steps</h2>
+    <p class="status__lead">This is a prototype. It runs on sample data, not a live record database.</p>
+    <ol class="roadmap">
+      <li class="roadmap__step roadmap__step--now">
+        <div class="roadmap__name">Now</div>
+        <div class="roadmap__text">[What works today]</div>
+      </li>
+      <li class="roadmap__step">
+        <div class="roadmap__name">Next</div>
+        <div class="roadmap__text">[Next step 1]</div>
+      </li>
+      <li class="roadmap__step">
+        <div class="roadmap__name">Then</div>
+        <div class="roadmap__text">[Next step 2]</div>
+      </li>
+      <li class="roadmap__step roadmap__step--later">
+        <div class="roadmap__name">Later</div>
+        <div class="roadmap__text">[Next step 3]</div>
+      </li>
+    </ol>
+  </section>
+</main>
+
+<footer class="site-footer" id="contact">
+  <div class="site-footer__links">
+    <a class="nl" href="https://www.linkedin.com/in/your-handle/">LinkedIn</a>
+    <a class="nl" href="assets/resume.pdf">Resume (PDF)</a>
+  </div>
+</footer>
+
+</div>
+</body>
+</html>
