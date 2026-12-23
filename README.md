@@ -41,7 +41,7 @@ A static portfolio site built with plain HTML and CSS. No build step, no framewo
 
 - All links are relative (no leading slash), so the site works at a project address like `/repo-name/`.
 - File names are lowercase with no spaces, because GitHub Pages is case sensitive.
-- Fonts (Space Grotesk, Inter, Caveat) load from Google Fonts. Without a connection the site falls back to system fonts.
+- Fonts (Space Grotesk, Inter, Permanent Marker) load from Google Fonts. Without a connection the site falls back to system fonts.
 - Motion respects the "reduce motion" setting on the visitor's device.
 
 ## Preview locally

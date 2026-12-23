@@ -12,7 +12,7 @@
   --pad-x: clamp(20px, 5vw, 64px);
   --font-body: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --font-display: 'Space Grotesk', 'Inter', system-ui, sans-serif;
-  --font-hand: 'Caveat', cursive;
+  --font-marker: 'Permanent Marker', 'Marker Felt', cursive;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -160,19 +160,26 @@ html { scroll-behavior: smooth; }
   100% { rotate: 0deg; }
 }
 
-/* Bulletin board (quick facts) */
+/* Bulletin board (cork board with pinned sticky notes) */
 .board {
   flex: 1 1 360px;
   min-width: 0;
   display: flex;
   flex-wrap: wrap;
-  gap: 28px 20px;
+  gap: 36px 24px;
   align-content: center;
-  padding: 36px 24px 28px;
-  background: var(--surface);
-  border: 2px solid var(--ink);
-  border-radius: var(--radius);
-  box-shadow: 4px 4px 0 var(--shadow);
+  padding: 44px 32px 36px;
+  background-color: #C8975A;
+  background-image:
+    radial-gradient(circle at 20% 30%, rgba(120, 72, 28, .35) 0 1.5px, transparent 2px),
+    radial-gradient(circle at 70% 60%, rgba(120, 72, 28, .3) 0 1.5px, transparent 2px),
+    radial-gradient(circle at 45% 85%, rgba(255, 230, 180, .45) 0 1.5px, transparent 2px),
+    radial-gradient(circle at 85% 15%, rgba(255, 230, 180, .4) 0 1px, transparent 1.5px),
+    radial-gradient(circle at 10% 75%, rgba(90, 52, 20, .3) 0 1px, transparent 1.5px);
+  background-size: 37px 41px, 53px 47px, 29px 31px, 61px 59px, 43px 39px;
+  border: 12px solid #7A4A22;
+  border-radius: 10px;
+  box-shadow: inset 0 0 0 2px rgba(0, 0, 0, .25), inset 0 6px 14px rgba(60, 30, 5, .35), 4px 4px 0 var(--shadow);
 }
 .note {
   flex: 1 1 150px;
@@ -180,98 +187,55 @@ html { scroll-behavior: smooth; }
   position: relative;
   display: flex;
   flex-direction: column;
-  gap: 4px;
-  padding: 20px 16px 16px;
-  background: #fff;
-  border: 2px solid var(--ink);
-  border-radius: var(--radius);
+  gap: 10px;
+  padding: 28px 18px 22px;
+  background: #FFE97A;
+  color: var(--ink);
+  border: 0;
+  border-radius: 2px 2px 14px 2px;
+  box-shadow: 2px 4px 8px rgba(40, 20, 0, .4);
+  font-family: var(--font-marker);
+  rotate: -2deg;
 }
-.note--wide { flex-basis: 100%; }
+.note--blue { background: #A8DDF0; rotate: 1.5deg; }
+
 .note__pin {
   position: absolute;
-  top: -8px;
+  top: -10px;
   left: 50%;
-  margin-left: -7px;
-  width: 14px;
-  height: 14px;
+  margin-left: -9px;
+  width: 18px;
+  height: 18px;
   border-radius: 50%;
-  background: var(--pin, #FFC83D);
-  border: 2px solid var(--ink);
+  background: radial-gradient(circle at 35% 30%, #fff 0 12%, var(--pin, #E5484D) 40%);
+  box-shadow: 2px 4px 4px rgba(40, 20, 0, .45);
 }
 .pin--coral { --pin: #FF8A65; }
-.pin--teal { --pin: #7DD3C0; }
-.pin--purple { --pin: #B39DFF; }
+.pin--teal { --pin: #2F8FD8; }
+.pin--purple { --pin: #7A4FD6; }
 .note__label {
-  font-size: 13px;
-  font-weight: 500;
-  color: var(--muted);
-}
-.note__value {
-  font-family: var(--font-display);
-  font-weight: 700;
   font-size: 18px;
   line-height: 1.2;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+.note__value {
+  font-size: 22px;
+  line-height: 1.25;
 }
 .note__link {
   display: block;
   align-self: stretch;
   width: 100%;
   min-width: 0;
-  padding: 10px 0;
-  text-decoration: underline;
   color: #1a56db;
-  font-size: 16px;
+  font-size: 18px;
+  text-decoration: none;
   overflow-wrap: anywhere;
   word-break: break-all;
 }
-.note--map { flex-basis: 100%; background: transparent; }
-.map {
-  position: relative;
-  height: 170px;
-  margin-top: 6px;
-  overflow: hidden;
-  border: 2px solid var(--ink);
-  border-radius: 10px;
-  background: #F4EEDD;
-}
-.map__bg {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  display: block;
-}
-.map__pin {
-  position: absolute;
-  left: 50%;
-  top: 24%;
-  width: 28px;
-  height: auto;
-  transform: translateX(-50%);
-}
-.map__tag {
-  position: absolute;
-  left: 50%;
-  top: calc(24% + 42px);
-  transform: translateX(-50%);
-  max-width: calc(100% - 16px);
-  padding: 4px 10px;
-  background: #fff;
-  border: 2px solid var(--ink);
-  border-radius: 999px;
-  font-family: var(--font-display);
-  font-weight: 700;
-  font-size: 15px;
-  line-height: 1.2;
-  white-space: nowrap;
-}
-.note--sticker {
-  padding: 20px 16px 14px;
-  background: var(--accent);
-  font-family: var(--font-hand);
-  font-size: 24px;
-  line-height: 1.2;
-}
+.note__link:hover { text-decoration: underline; }
 
 /* Sections and cards */
 .section { padding: 0 var(--pad-x) 112px; }
