@@ -239,17 +239,10 @@ function renderPage(meta, sections, dir) {
 <body>
 <div class="page">
 
-<nav class="site-nav" aria-label="Main">
-  <a class="site-nav__brand" href="../../index.html">${SITE}</a>
-  <div class="site-nav__links">
-    <a class="nl" href="../../case-studies.html" aria-current="page">Case studies</a>
-    <a class="nl" href="#contact">Contact</a>
-  </div>
-</nav>
+<nav class="site-nav" aria-label="Main"></nav>
 
 <main class="detail">
-  <div class="crumbs"><a href="../../index.html">Home</a> / <a href="../../case-studies.html">Case studies</a> / ${title}</div>
-  <a class="back" href="../../case-studies.html">&larr; Back to case studies</a>
+  <a class="back" href="../../index.html#case-studies">&larr; Back to case studies</a>
   <h1 class="detail__title">${title}</h1>
 
   <div class="detail__layout">
@@ -289,8 +282,7 @@ function card(meta, dir, kind, base) {
   const thumb = thumbOk
     ? `<img src="${base}case-studies/${meta.slug}/${esc(meta.thumb)}" alt="${esc(meta.title)} screenshot">`
     : 'Project thumbnail or screenshot';
-  if (kind === 'home') {
-    return `      <article class="card">
+  return `      <article class="card">
         <div class="card__thumb">${thumb}</div>
         <div class="card__body">
           <h3 class="card__name">${esc(meta.title)}</h3>
@@ -298,15 +290,6 @@ function card(meta, dir, kind, base) {
           <a class="btn" href="${href}">View case study</a>
         </div>
       </article>`;
-  }
-  return `      <a class="card" href="${href}">
-        <div class="card__thumb">${thumb}</div>
-        <div class="card__body">
-          <h2 class="card__name">${esc(meta.title)}</h2>
-          <p class="card__line">${esc(meta.card_line || '')}</p>
-          <span class="card__open">Open case study &rarr;</span>
-        </div>
-      </a>`;
 }
 
 function injectCards(file, html) {
@@ -343,5 +326,4 @@ fs.readdirSync(CASES, { withFileTypes: true })
 
 cases.sort((a, b) => Number(a.meta.order || 99) - Number(b.meta.order || 99));
 injectCards('index.html', cases.map((c) => card(c.meta, c.dir, 'home', '')).join('\n'));
-injectCards('case-studies.html', cases.map((c) => card(c.meta, c.dir, 'list', '')).join('\n'));
 console.log(`cards updated for ${cases.length} case stud${cases.length === 1 ? 'y' : 'ies'}`);
