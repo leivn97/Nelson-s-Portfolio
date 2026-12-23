@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>[Case study title] | Nelson's Portfolio</title>
-<meta name="description" content="[One sentence: what the app is and who it is for.]">
+<title>Crate Digger | Nelson's Portfolio</title>
+<meta name="description" content="A mobile-first prototype that lets record shoppers scan a record in the shop and see its details, tracklist and listening links on one page.">
 <meta name="theme-color" content="#FFC83D">
 <meta property="og:type" content="article">
-<meta property="og:title" content="[Case study title] | Nelson's Portfolio">
-<meta property="og:description" content="[One sentence: what the app is and who it is for.]">
+<meta property="og:title" content="Crate Digger | Nelson's Portfolio">
+<meta property="og:description" content="A mobile-first prototype that lets record shoppers scan a record in the shop and see its details, tracklist and listening links on one page.">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -19,7 +19,7 @@
 <div class="page">
 
 <nav class="site-nav" aria-label="Main">
-  <a class="site-nav__brand" href="index.html">[YOUR NAME]</a>
+  <a class="site-nav__brand" href="index.html">Nelson's Portfolio</a>
   <div class="site-nav__links">
     <a class="nl" href="index.html">Home</a>
     <a class="nl" href="case-studies.html" aria-current="page">Case studies</a>
@@ -28,33 +28,32 @@
 </nav>
 
 <main class="detail">
-  <div class="crumbs"><a href="index.html">Home</a> / <a href="case-studies.html">Case studies</a> / [Project name]</div>
-  <h1 class="detail__title">[Case study title]</h1>
+  <div class="crumbs"><a href="index.html">Home</a> / <a href="case-studies.html">Case studies</a> / Crate Digger</div>
   <a class="back" href="case-studies.html">&larr; Back to case studies</a>
+  <h1 class="detail__title">Crate Digger</h1>
 
-  <section class="summary" aria-label="Summary">
-    <p class="summary__text">[One sentence: what the app is and who it is for.]</p>
-    <!-- Screen recording, 10 to 15 seconds: scan to album.
-         Put your files in the assets folder with these names, or change the names here.
-         Keep the MP4 under about 10 MB so it loads fast. -->
-    <div class="video-frame">
-      <video autoplay muted loop playsinline controls preload="metadata" poster="assets/scan-demo-poster.jpg" aria-label="Screen recording of scanning a record and landing on the album">
-        <source src="assets/scan-demo.mp4" type="video/mp4">
-        Your browser does not support video.
-      </video>
-    </div>
-  </section>
-
+  <div class="detail__layout">
+  <nav class="toc" aria-label="On this page">
+    <div class="toc__label">On this page</div>
+    <ul class="toc__list">
+      <li><a class="toc__link" href="#overview-h">Overview</a></li>
+      <li><a class="toc__link" href="#problem-h">Problem</a></li>
+      <li><a class="toc__link" href="#flow-h">Flow</a></li>
+      <li><a class="toc__link" href="#status-h">Status and next steps</a></li>
+    </ul>
+  </nav>
+  <div class="detail__content">
   <section class="block block--text block--first" aria-labelledby="overview-h">
     <h2 class="block__title" id="overview-h">Overview</h2>
-    <p class="block__lead">[Lead: what the application is, in one or two sentences.]</p>
-    <p class="block__body">[Body: what it does, who it is for, and why you built it.]</p>
+    <p class="block__lead">Crate Digger is a mobile-first prototype that lets you scan a record in the shop and see its details, tracklist and links to listen, all on one page.</p>
   </section>
 
   <section class="block block--text" aria-labelledby="problem-h">
     <h2 class="block__title" id="problem-h">Problem</h2>
-    <p class="block__lead">[Lead: the antique shop moment, in one or two sentences.]</p>
-    <p class="block__body">[Body: what happened, what was frustrating, and why a barcode scan fixes it. Keep it short.]</p>
+    <p class="block__lead">When I was younger, I would go to the local antique shop and spend an average of 3 hours going up and down the aisles, looking through each vendor's record collection for any album that looked interesting.</p>
+    <p class="block__lead">I had certain artists in mind, but I often came across artists I did not know. I could not listen to them because there were no listening stations (dedicated record players with headphones that let you play the vinyl).</p>
+    <p class="block__lead">To find out more, I had to open Spotify and search for the album. If it was not there, I would repeat the process on YouTube or SoundCloud.</p>
+    <p class="block__lead">Not a huge deal, right? But when you are looking through hundreds of records, it becomes very time-consuming.</p>
   </section>
 
   <section class="block block--roomy" aria-labelledby="flow-h">
@@ -64,15 +63,15 @@
     <div class="flow">
       <figure class="figure">
         <div class="slot">Home screen</div>
-        <figcaption><strong>Home.</strong> [One-line caption.]</figcaption>
+        <figcaption><strong>Home.</strong> Start here, then open the scanner.</figcaption>
       </figure>
       <figure class="figure">
         <div class="slot">Scanner screen</div>
-        <figcaption><strong>Scanner.</strong> [One-line caption.]</figcaption>
+        <figcaption><strong>Scanner.</strong> Capture the barcode on the record.</figcaption>
       </figure>
       <figure class="figure">
         <div class="slot">Album screen</div>
-        <figcaption><strong>Album.</strong> [One-line caption.]</figcaption>
+        <figcaption><strong>Album.</strong> Cover art, release year, label, genre, format, catalog number and tracklist by side, with listen links. Tap "Scan another" to keep digging.</figcaption>
       </figure>
     </div>
     <details class="disclosure">
@@ -98,55 +97,78 @@
     </details>
   </section>
 
-  <section class="block block--roomy" aria-labelledby="decisions-h">
-    <h2 class="block__title" id="decisions-h">Decisions</h2>
-    <div class="decisions">
-      <div class="decision">
-        <h3 class="decision__title">Tracks grouped by Side A and B</h3>
-        <p class="decision__text">[Why: it mirrors how a record is actually played.]</p>
-      </div>
-      <div class="decision">
-        <h3 class="decision__title">Details collapsed by default</h3>
-        <p class="decision__text">[Why: the listen buttons stay easy to reach.]</p>
-      </div>
-      <div class="decision">
-        <h3 class="decision__title">[Third choice, optional]</h3>
-        <p class="decision__text">[Why you made it.]</p>
-      </div>
-    </div>
-  </section>
-
   <section class="block" aria-labelledby="status-h">
     <h2 class="block__title" id="status-h">Status and next steps</h2>
-    <p class="status__lead">This is a prototype. It runs on sample data, not a live record database.</p>
-    <ol class="roadmap">
-      <li class="roadmap__step roadmap__step--now">
-        <div class="roadmap__name">Now</div>
-        <div class="roadmap__text">[What works today]</div>
-      </li>
-      <li class="roadmap__step">
-        <div class="roadmap__name">Next</div>
-        <div class="roadmap__text">[Next step 1]</div>
-      </li>
-      <li class="roadmap__step">
-        <div class="roadmap__name">Then</div>
-        <div class="roadmap__text">[Next step 2]</div>
-      </li>
-      <li class="roadmap__step roadmap__step--later">
-        <div class="roadmap__name">Later</div>
-        <div class="roadmap__text">[Next step 3]</div>
-      </li>
-    </ol>
+    <p class="status__lead">Crate Digger is a prototype. Every album you see today was entered by hand. The next two features turn it into a real app.</p>
+    <div class="kanban">
+      <section class="kanban__col" aria-label="To do">
+        <h3 class="kanban__head">To do <span class="kanban__count">1</span></h3>
+        <article class="ticket">
+          <div class="ticket__meta"><span class="ticket__key">CD-4</span><span class="tag tag--accent">Feature</span></div>
+          <h4 class="ticket__title">Manual lookup by catalog number</h4>
+          <p class="ticket__text">Not every record has a barcode, so you can type the catalog number instead. It then runs through the same Discogs lookup.</p>
+          <p class="ticket__why"><strong>Why catalog number, not album or artist name?</strong> The catalog number points to the exact release, so we know whether it is a reissue, an import or something else. A name search cannot tell those apart.</p>
+        </article>
+      </section>
+      <section class="kanban__col" aria-label="In progress">
+        <h3 class="kanban__head">In progress <span class="kanban__count">1</span></h3>
+        <article class="ticket">
+          <div class="ticket__meta"><span class="ticket__key">CD-3</span><span class="tag tag--accent">Integration</span></div>
+          <h4 class="ticket__title">Integrate the Discogs API</h4>
+          <p class="ticket__text">Replace the hardcoded albums with real data pulled from Discogs using the barcode number.</p>
+          <ol class="ticket__steps">
+            <li>Search Discogs with the scanned barcode number.</li>
+            <li>Retrieve the artist ID from the matching release.</li>
+            <li>Use the artist ID to pull the additional details.</li>
+          </ol>
+        </article>
+      </section>
+      <section class="kanban__col" aria-label="Done">
+        <h3 class="kanban__head">Done <span class="kanban__count">2</span></h3>
+        <article class="ticket ticket--done">
+          <div class="ticket__meta"><span class="ticket__key">CD-1</span><span class="tag">Feature</span></div>
+          <h4 class="ticket__title">Barcode scanner</h4>
+          <p class="ticket__text">Scan the barcode on a record from the phone camera.</p>
+        </article>
+        <article class="ticket ticket--done">
+          <div class="ticket__meta"><span class="ticket__key">CD-2</span><span class="tag">Feature</span></div>
+          <h4 class="ticket__title">Album page</h4>
+          <p class="ticket__text">Cover art, details, tracklist by side and listen links. Album data is hardcoded for now.</p>
+        </article>
+      </section>
+    </div>
   </section>
+  </div>
+  </div>
 </main>
 
 <footer class="site-footer" id="contact">
   <div class="site-footer__links">
-    <a class="nl" href="https://www.linkedin.com/in/your-handle/">LinkedIn</a>
+    <a class="nl" href="https://www.linkedin.com/in/nelson-leiva/">LinkedIn</a>
     <a class="nl" href="assets/resume.pdf">Resume (PDF)</a>
   </div>
 </footer>
 
 </div>
+<script>
+(function () {
+  var links = document.querySelectorAll('.toc__link');
+  var map = {};
+  links.forEach(function (a) { map[a.getAttribute('href').slice(1)] = a; });
+  var heads = Array.prototype.map.call(links, function (a) {
+    return document.getElementById(a.getAttribute('href').slice(1));
+  });
+  function update() {
+    var current = heads[0];
+    heads.forEach(function (h) {
+      if (h.getBoundingClientRect().top <= 140) current = h;
+    });
+    links.forEach(function (a) { a.removeAttribute('aria-current'); });
+    map[current.id].setAttribute('aria-current', 'true');
+  }
+  window.addEventListener('scroll', update, { passive: true });
+  update();
+})();
+</script>
 </body>
 </html>

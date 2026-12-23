@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>[Case study title] | Nelson's Portfolio</title>
+<meta name="description" content="[One sentence: what the app is and who it is for.]">
+<meta name="theme-color" content="#FFC83D">
+<meta property="og:type" content="article">
+<meta property="og:title" content="[Case study title] | Nelson's Portfolio">
+<meta property="og:description" content="[One sentence: what the app is and who it is for.]">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="page">
+
+<nav class="site-nav" aria-label="Main">
+  <a class="site-nav__brand" href="index.html">Nelson's Portfolio</a>
+  <div class="site-nav__links">
+    <a class="nl" href="index.html">Home</a>
+    <a class="nl" href="case-studies.html" aria-current="page">Case studies</a>
+    <a class="nl" href="#contact">Contact</a>
+  </div>
+</nav>
+
+<main class="detail">
+  <div class="crumbs"><a href="index.html">Home</a> / <a href="case-studies.html">Case studies</a> / [Project name]</div>
+  <a class="back" href="case-studies.html">&larr; Back to case studies</a>
+  <h1 class="detail__title">[Case study title]</h1>
+
+  <div class="detail__layout">
+  <nav class="toc" aria-label="On this page">
+    <div class="toc__label">On this page</div>
+    <ul class="toc__list">
+      <li><a class="toc__link" href="#overview-h">Overview</a></li>
+      <li><a class="toc__link" href="#problem-h">Problem</a></li>
+      <li><a class="toc__link" href="#flow-h">Flow</a></li>
+      <li><a class="toc__link" href="#status-h">Status and next steps</a></li>
+    </ul>
+  </nav>
+  <div class="detail__content">
+  <section class="block block--text block--first" aria-labelledby="overview-h">
+    <h2 class="block__title" id="overview-h">Overview</h2>
+    <p class="block__lead">[Lead: what the application is, in one or two sentences.]</p>
+  </section>
+
+  <section class="block block--text" aria-labelledby="problem-h">
+    <h2 class="block__title" id="problem-h">Problem</h2>
+    <p class="block__lead">[Lead: the moment that sparked the project, in one or two sentences.]</p>
+    <p class="block__lead">[What happened and why it was frustrating.]</p>
+    <p class="block__lead">[Why this solution fixes it. Keep it short.]</p>
+  </section>
+
+  <section class="block block--roomy" aria-labelledby="flow-h">
+    <h2 class="block__title" id="flow-h">Flow</h2>
+    <!-- To add a real screenshot, replace the text inside each .slot with:
+         <img src="assets/flow-home.png" alt="Home screen of the app"> -->
+    <div class="flow">
+      <figure class="figure">
+        <div class="slot">Home screen</div>
+        <figcaption><strong>Home.</strong> [One-line caption.]</figcaption>
+      </figure>
+      <figure class="figure">
+        <div class="slot">Scanner screen</div>
+        <figcaption><strong>Scanner.</strong> [One-line caption.]</figcaption>
+      </figure>
+      <figure class="figure">
+        <div class="slot">Album screen</div>
+        <figcaption><strong>Album.</strong> [One-line caption.]</figcaption>
+      </figure>
+    </div>
+    <details class="disclosure">
+      <summary>Tracklist (expanded): click to open</summary>
+      <div class="disclosure__body">
+        <div class="tracklist">
+          <h3 class="tracklist__title">Side A</h3>
+          <ul class="tracklist__list">
+            <li>[Track 1]</li>
+            <li>[Track 2]</li>
+            <li>[Track 3]</li>
+          </ul>
+        </div>
+        <div class="tracklist">
+          <h3 class="tracklist__title">Side B</h3>
+          <ul class="tracklist__list">
+            <li>[Track 4]</li>
+            <li>[Track 5]</li>
+            <li>[Track 6]</li>
+          </ul>
+        </div>
+      </div>
+    </details>
+  </section>
+
+  <section class="block" aria-labelledby="status-h">
+    <h2 class="block__title" id="status-h">Status and next steps</h2>
+    <p class="status__lead">This is a prototype. [What state the prototype is in.]</p>
+    <ol class="roadmap">
+      <li class="roadmap__step roadmap__step--now">
+        <div class="roadmap__name">Now</div>
+        <div class="roadmap__text">[What works today]</div>
+      </li>
+      <li class="roadmap__step">
+        <div class="roadmap__name">Next</div>
+        <div class="roadmap__text">[Next step 1]</div>
+      </li>
+      <li class="roadmap__step">
+        <div class="roadmap__name">Then</div>
+        <div class="roadmap__text">[Next step 2]</div>
+      </li>
+      <li class="roadmap__step roadmap__step--later">
+        <div class="roadmap__name">Later</div>
+        <div class="roadmap__text">[Next step 3]</div>
+      </li>
+    </ol>
+  </section>
+  </div>
+  </div>
+</main>
+
+<footer class="site-footer" id="contact">
+  <div class="site-footer__links">
+    <a class="nl" href="https://www.linkedin.com/in/nelson-leiva/">LinkedIn</a>
+    <a class="nl" href="assets/resume.pdf">Resume (PDF)</a>
+  </div>
+</footer>
+
+</div>
+<script>
+(function () {
+  var links = document.querySelectorAll('.toc__link');
+  var map = {};
+  links.forEach(function (a) { map[a.getAttribute('href').slice(1)] = a; });
+  var heads = Array.prototype.map.call(links, function (a) {
+    return document.getElementById(a.getAttribute('href').slice(1));
+  });
+  function update() {
+    var current = heads[0];
+    heads.forEach(function (h) {
+      if (h.getBoundingClientRect().top <= 140) current = h;
+    });
+    links.forEach(function (a) { a.removeAttribute('aria-current'); });
+    map[current.id].setAttribute('aria-current', 'true');
+  }
+  window.addEventListener('scroll', update, { passive: true });
+  update();
+})();
+</script>
+</body>
+</html>
