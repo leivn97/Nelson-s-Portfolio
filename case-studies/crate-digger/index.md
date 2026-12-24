@@ -11,19 +11,17 @@ mockup: phone
 
 ## Overview
 
-Crate Digger is a mobile-first app designed to tell you more about the physical music in your hands, whether it's a vinyl record, CD or cassette. Scan its barcode to get the album information, along with quick links to the music streaming platforms where the album is available.
+Crate Digger is a mobile-first app for people who collect vinyl records, CDs and cassette tapes. Scan an album's barcode to see its key details and links to hear it on streaming platforms.
 
 ## Problem
 
-When I was younger, I would go to the local antique shop and spend an average of 3 hours going up and down the aisles, looking through each vendor's record collection for any album that looked interesting.
+When I was younger, I'd spend hours going up and down the aisles of local antique and record shops. I'd often discover albums that looked interesting, but depending on the store, there was either no listening station or it was always occupied.
 
-I had certain artists in mind, but I often came across artists I did not know. I could not listen to them because there were no listening stations (dedicated record players with headphones that let you play the vinyl).
+In order to listen to the songs on the album, I would need to open my phone, go to Spotify and manually type in the album name or artist, and if the album wasn't on there, I would repeat the process in another application. Doing it once or twice is no issue, but across hundreds of records, that time can quickly add up.
 
-To find out more, I had to open Spotify and search for the album. If it was not there, I would repeat the process on YouTube or SoundCloud.
+I built Crate Digger to remove the manual searching and make discovering new music easier. The best part of collecting physical media is discovering new music, and cutting out the time it takes to find a song makes that process more seamless.
 
-Not a huge deal, right? But when you are looking through hundreds of records, it becomes very time-consuming.
-
-## Flow
+## How It Works
 
 <!-- Add pictures to this folder's images/ folder, then point to them below.
      If the file does not exist yet, a gray placeholder showing the label text is used. -->
