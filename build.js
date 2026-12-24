@@ -242,7 +242,7 @@ function renderPage(meta, sections, dir) {
 <nav class="site-nav" aria-label="Main"></nav>
 
 <main class="detail">
-  <a class="back" href="../../index.html#case-studies">&larr; Back to case studies</a>
+  <a class="back" href="../../index.html#case-studies">&larr; Back to Projects</a>
   <h1 class="detail__title">${title}</h1>
 
   <div class="detail__layout">
@@ -259,10 +259,6 @@ ${blocks}
 </main>
 
 <footer class="site-footer" id="contact">
-  <div class="site-footer__links">
-    <a class="nl" href="https://www.linkedin.com/in/nelson-leiva/">LinkedIn</a>
-    <a class="nl" href="../../assets/resume.pdf">Resume (PDF)</a>
-  </div>
 </footer>
 
 </div>

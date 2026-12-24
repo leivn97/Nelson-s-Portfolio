@@ -12,7 +12,7 @@
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Permanent+Marker&family=Inter:wght@400;500&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Permanent+Marker&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -20,11 +20,11 @@
 
 <nav class="site-nav" aria-label="Main"></nav>
 
-<main>
+<main class="home">
   <section class="hero">
     <div class="hero__copy">
-      <h1 class="hero__title">Nelson's Portfolio</h1>
-      <p class="hero__lead">Welcome to my portfolio! Every project here was designed and built to solve a specific problem in my own life.</p>
+      <h1 class="hero__title">Hi, I'm Nelson. Welcome to my portfolio!</h1>
+      <p class="hero__lead">Everything here was designed and built to solve a problem in my life.</p>
       <a class="cta" href="#case-studies">
         <span>View Projects</span>
         <svg class="cta__arrows" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -44,13 +44,23 @@
       <div class="note note--blue">
         <span class="note__pin pin--teal" aria-hidden="true"></span>
         <div class="note__label">LinkedIn</div>
-        <a class="note__value note__link" href="https://www.linkedin.com/in/nelson-leiva/">linkedin.com/in/nelson-leiva</a>
+        <a class="note__value note__link" href="https://www.linkedin.com/in/nelson-leiva/">linkedin.com/in/<wbr>nelson-leiva</a>
+      </div>
+      <div class="note note--green note--wide">
+        <span class="note__pin pin--gold" aria-hidden="true"></span>
+        <div class="note__label">Certification</div>
+        <div class="note__value">Project Management Professional (PMP)</div>
+        <div class="note__meta">Project Management Institute · #3782695</div>
       </div>
     </div>
   </section>
 
+  <svg class="wave" viewBox="0 0 1440 72" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 36 C180 72 360 72 540 36 S900 0 1080 36 S1350 66 1440 48 V72 H0 Z"/>
+  </svg>
+
   <section class="section" id="case-studies" aria-labelledby="studies-h">
-    <h2 class="section__title" id="studies-h">Case Studies</h2>
+    <h2 class="section__title" id="studies-h">Projects</h2>
     <!-- Preview cards only. The main button above is the one way in.
          To add a real thumbnail, replace the text inside .card__thumb with:
          <img src="assets/crate-digger.jpg" alt="Crate Digger app screenshot"> -->
@@ -70,10 +80,6 @@
 </main>
 
 <footer class="site-footer" id="contact">
-  <div class="site-footer__links">
-    <a class="nl" href="https://www.linkedin.com/in/nelson-leiva/">LinkedIn</a>
-    <a class="nl" href="assets/resume.pdf">Resume (PDF)</a>
-  </div>
 </footer>
 
 </div>

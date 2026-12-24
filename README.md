@@ -17,7 +17,7 @@ A static portfolio site built with plain HTML and CSS. No build step, no framewo
 
 1. **Edit text:** open `case-studies/<name>/index.md`. The `---` block at the top holds the title, card line and thumbnail; each `## Heading` below is a section of the page.
 2. **Add pictures:** drop files into that case study's `images/` folder (lowercase, no spaces), then reference them in `index.md`, for example `![Home screen](images/home.png) **Home.** Caption.` Set `thumb: images/thumb.jpg` in the top block for the card image. A picture that is not in the folder yet shows the gray placeholder.
-3. **Build:** run `node build.js` in this folder. It rewrites each `index.html` and the cards on the home page. The detail page's "Back to case studies" link returns to `index.html#case-studies`.
+3. **Build:** run `node build.js` in this folder. It rewrites each `index.html` and the cards on the home page. The detail page's "Back to Projects" link returns to `index.html#case-studies`.
 4. **Publish:** commit everything, including the generated `index.html` files, since GitHub Pages serves them as they are.
 
 **New case study:** copy `case-studies/_template` to `case-studies/<new-name>`, fill in `index.md`, set `status: published`, and run `node build.js`. Use `status: draft` to hide one. `order` sets card order.
