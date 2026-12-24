@@ -26,9 +26,9 @@ I built Crate Digger to remove the manual searching and make discovering new mus
 <!-- Add pictures to this folder's images/ folder, then point to them below.
      If the file does not exist yet, a gray placeholder showing the label text is used. -->
 
-![Home screen](images/home.png) **Home.** Start here, then open the scanner.
-![Scanner screen](images/scanner.png) **Scanner.** Capture the barcode on the record.
-![Album screen](images/album.png) **Album.** Cover art, release year, label, genre, format, catalog number and tracklist by side, with listen links. Tap "Scan another" to keep digging.
+![Home screen](images/home.png) **Home:** Start here, then open the scanner.
+![Scanner screen](images/scanner.png) **Scanner:** Capture the barcode of the physical media.
+![Album screen](images/album.png) **Album:** Cover art, release year, label, genre, format, catalog number and tracklist by side, with listen links. Tap "Scan another" to keep digging.
 
 ## Roadmap
 
