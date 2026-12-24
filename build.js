@@ -187,7 +187,7 @@ function steps_free(html) {
 
 function renderSection(sec, i, dir, meta) {
   const t = sec.title.toLowerCase();
-  if (t === 'flow') return renderFlow(sec, dir, meta);
+  if (t === 'flow' || t === 'how it works') return renderFlow(sec, dir, meta);
   if (t.startsWith('status') || t === 'roadmap') return renderStatus(sec);
   return renderText(sec, i === 0);
 }
