@@ -13,83 +13,116 @@
 <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../styles.css">
 </head>
 <body>
+<div class="progress" aria-hidden="true"></div>
 <div class="page">
 
 <nav class="site-nav" aria-label="Main"></nav>
 
 <main class="detail">
-  <a class="back" href="../../index.html#case-studies">&larr; Back to Projects</a>
-  <h1 class="detail__title">Crate Digger</h1>
-
-  <div class="detail__layout">
-  <nav class="toc" aria-label="On this page">
-    <div class="toc__label">On this page</div>
+  <div class="side">
+    <a class="back" href="../../index.html#case-studies">&larr; All projects</a>
+    <nav class="toc" aria-label="On this page">
     <ul class="toc__list">
       <li><a class="toc__link" href="#overview-h">Overview</a></li>
       <li><a class="toc__link" href="#problem-h">Problem</a></li>
       <li><a class="toc__link" href="#how-it-works-h">How It Works</a></li>
       <li><a class="toc__link" href="#roadmap-h">Roadmap</a></li>
     </ul>
-  </nav>
+    </nav>
+    <div class="demo">
+      <a class="demo__btn" href="https://cratediggerapp.lovable.app" target="_blank" rel="noopener">Try the demo <span aria-hidden="true">&nearr;</span></a>
+      <span class="demo__note">Opens in a new tab</span>
+    </div>
+  </div>
   <div class="detail__content">
-  <section class="block block--text block--first" aria-labelledby="overview-h">
+    <h1 class="detail__title">Crate Digger</h1>
+    <p class="detail__tagline">A phone app that turns a record's barcode into its tracklist and places to listen.</p>
+    <figure class="hero-shot">
+      <div class="hero-shot__panel"><img src="images/scanner.png" alt="Crate Digger screen"><img src="images/album.png" alt="Crate Digger screen"></div>
+      <figcaption>From barcode to tracklist.</figcaption>
+    </figure>
+
+  <section class="block" aria-labelledby="overview-h">
+    <span class="block__num" aria-hidden="true">01</span>
     <h2 class="block__title" id="overview-h">Overview</h2>
     <p class="block__lead">Crate Digger is a mobile-first app for people who collect vinyl records, CDs and cassette tapes. Scan an album's barcode to see its key details and links to hear it on streaming platforms.</p>
   </section>
 
-  <section class="block block--text" aria-labelledby="problem-h">
+  <section class="block" aria-labelledby="problem-h">
+    <span class="block__num" aria-hidden="true">02</span>
     <h2 class="block__title" id="problem-h">Problem</h2>
     <p class="block__lead">When I was younger, I'd spend hours going up and down the aisles of local antique and record shops. I'd often discover albums that looked interesting, but depending on the store, there was either no listening station or it was always occupied.</p>
-    <p class="block__lead">In order to listen to the songs on the album, I would need to open my phone, go to Spotify and manually type in the album name or artist, and if the album wasn't on there, I would repeat the process in another application. Doing it once or twice is no issue, but across hundreds of records, that time can quickly add up.</p>
+    <p class="block__lead">In order to listen to the songs on the album, I would need to open my phone, go to Spotify and manually type in the album name or artist, and if the album wasn't on there, I would repeat the process in another application.</p>
+    <blockquote class="quote">Doing it once or twice is no issue, but across hundreds of records, that time can quickly add up.</blockquote>
     <p class="block__lead">I built Crate Digger to remove the manual searching and make discovering new music easier. The best part of collecting physical media is discovering new music, and cutting out the time it takes to find a song makes that process more seamless.</p>
   </section>
 
-  <section class="block block--roomy" aria-labelledby="how-it-works-h">
+  <section class="block" aria-labelledby="how-it-works-h">
+    <span class="block__num" aria-hidden="true">03</span>
     <h2 class="block__title" id="how-it-works-h">How It Works</h2>
-    <div class="flow">
-      <figure class="figure">
+    <ol class="steps">
+      <li class="step">
+        <div class="step__copy">
+          <span class="step__num">Step 1</span>
+          <h3 class="step__title">Open the scanner</h3>
+          <p class="step__text">Start on the home screen and press the scan button to start the camera.</p>
+        </div>
         <div class="slot slot--phone"><img src="images/home.png" alt="Home screen"></div>
-        <figcaption><strong>Home:</strong> Start here, then open the scanner.</figcaption>
-      </figure>
-      <figure class="figure">
+      </li>
+      <li class="step">
+        <div class="step__copy">
+          <span class="step__num">Step 2</span>
+          <h3 class="step__title">Scan the barcode</h3>
+          <p class="step__text">Capture the barcode of the physical media.</p>
+        </div>
         <div class="slot slot--phone"><img src="images/scanner.png" alt="Scanner screen"></div>
-        <figcaption><strong>Scanner:</strong> Capture the barcode of the physical media.</figcaption>
-      </figure>
-      <figure class="figure">
+      </li>
+      <li class="step">
+        <div class="step__copy">
+          <span class="step__num">Step 3</span>
+          <h3 class="step__title">Explore the album</h3>
+          <p class="step__text">Cover art, release year, label, genre, format, catalog number and tracklist by side, with listen links. Tap "Scan another" to keep digging.</p>
+        </div>
         <div class="slot slot--phone"><img src="images/album.png" alt="Album screen"></div>
-        <figcaption><strong>Album:</strong> Cover art, release year, label, genre, format, catalog number and tracklist by side, with listen links. Tap "Scan another" to keep digging.</figcaption>
-      </figure>
-    </div>
+      </li>
+    </ol>
 
   </section>
 
   <section class="block" aria-labelledby="roadmap-h">
+    <span class="block__num" aria-hidden="true">04</span>
     <h2 class="block__title" id="roadmap-h">Roadmap</h2>
 
     <div class="kanban">
-      <section class="kanban__col" aria-label="To do">
-        <h3 class="kanban__head">To do <span class="kanban__count">1</span></h3>
+      <section class="kanban__col" aria-label="Shipped">
+        <h3 class="kanban__head">Shipped</h3>
         <article class="ticket">
-          <div class="ticket__meta"><span class="tag tag--accent">Feature</span></div>
-          <h4 class="ticket__title">Manual lookup by catalog number</h4>
-          <p class="ticket__text">Type the catalog number when a record has no barcode. It runs through the same Discogs lookup and points to the exact release, so reissues and imports are told apart.</p>
+          <h4 class="ticket__title">Scanner screen</h4>
+        </article>
+        <article class="ticket">
+          <h4 class="ticket__title">Album page with tracklist and listen links</h4>
         </article>
       </section>
       <section class="kanban__col" aria-label="In progress">
-        <h3 class="kanban__head">In progress <span class="kanban__count">1</span></h3>
+        <h3 class="kanban__head">In progress</h3>
         <article class="ticket">
-          <div class="ticket__meta"><span class="tag tag--accent">Integration</span></div>
           <h4 class="ticket__title">Discogs API integration</h4>
           <p class="ticket__text">Replace the hardcoded albums with real data from Discogs, using the scanned barcode.</p>
         </article>
       </section>
+      <section class="kanban__col" aria-label="Up next">
+        <h3 class="kanban__head">Up next</h3>
+        <article class="ticket">
+          <h4 class="ticket__title">Manual lookup by catalog number</h4>
+          <p class="ticket__text">Type the catalog number when a record has no barcode. It runs through the same Discogs lookup and points to the exact release, so reissues and imports are told apart.</p>
+        </article>
+      </section>
     </div>
   </section>
-  </div>
   </div>
 </main>
 
@@ -105,15 +138,22 @@
   var heads = Array.prototype.map.call(links, function (a) {
     return document.getElementById(a.getAttribute('href').slice(1));
   });
+  var bar = document.querySelector('.progress');
   function update() {
     var current = heads[0];
     heads.forEach(function (h) {
       if (h.getBoundingClientRect().top <= 140) current = h;
     });
+    var max = document.documentElement.scrollHeight - window.innerHeight;
+    var done = max > 0 ? Math.min(window.scrollY / max, 1) : 0;
+    if (max > 0 && done > 0.99) current = heads[heads.length - 1];
+    bar.style.transform = 'scaleX(' + done + ')';
     links.forEach(function (a) { a.removeAttribute('aria-current'); });
     map[current.id].setAttribute('aria-current', 'true');
   }
   window.addEventListener('scroll', update, { passive: true });
+  window.addEventListener('resize', update);
+  window.addEventListener('load', update);
   update();
 })();
 </script>

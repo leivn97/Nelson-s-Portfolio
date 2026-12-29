@@ -54,19 +54,34 @@ function paragraphs(lines) {
 
 // ---------- rendering sections ----------
 
-function renderText(sec, first) {
+// "01", "02"... above each section heading.
+function heading(sec, i) {
   const id = slugId(sec.title) + '-h';
-  const ps = paragraphs(sec.lines).map((p) => `    <p class="block__lead">${inline(p)}</p>`).join('\n');
-  return `  <section class="block block--text${first ? ' block--first' : ''}" aria-labelledby="${id}">
-    <h2 class="block__title" id="${id}">${esc(sec.title)}</h2>
+  return `    <span class="block__num" aria-hidden="true">${String(i + 1).padStart(2, '0')}</span>
+    <h2 class="block__title" id="${id}">${esc(sec.title)}</h2>`;
+}
+
+function renderText(sec, i) {
+  const id = slugId(sec.title) + '-h';
+  // A paragraph starting with "> " becomes a highlighted pull quote.
+  const ps = paragraphs(sec.lines).map((p) => p.startsWith('> ')
+    ? `    <blockquote class="quote">${inline(p.slice(2))}</blockquote>`
+    : `    <p class="block__lead">${inline(p)}</p>`).join('\n');
+  return `  <section class="block" aria-labelledby="${id}">
+${heading(sec, i)}
 ${ps}
   </section>`;
 }
 
-function renderFlow(sec, dir, meta) {
+// An <img> if the file exists, otherwise the label as a placeholder.
+function picture(dir, src, alt) {
+  return src && fs.existsSync(path.join(dir, src)) ? `<img src="${esc(src)}" alt="${esc(alt)}">` : esc(alt);
+}
+
+function renderFlow(sec, i, dir, meta) {
   const id = slugId(sec.title) + '-h';
   const parts = splitByHeading('### _intro\n' + sec.lines.join('\n'), '### ');
-  const figures = [];
+  const steps = [];
   const disclosures = [];
 
   parts.forEach((part) => {
@@ -74,13 +89,17 @@ function renderFlow(sec, dir, meta) {
       stripComments(part.lines.join('\n')).split('\n').forEach((line) => {
         const m = line.trim().match(/^!\[(.*?)\]\((.*?)\)\s*(.*)$/);
         if (!m) return;
+        // "**Step title** Step description"
         const [, alt, src, caption] = m;
-        const exists = src && fs.existsSync(path.join(dir, src));
-        const inner = exists ? `<img src="${esc(src)}" alt="${esc(alt)}">` : esc(alt);
-        figures.push(`      <figure class="figure">
-        <div class="slot${meta && meta.mockup === 'phone' ? ' slot--phone' : ''}">${inner}</div>
-        <figcaption>${inline(caption)}</figcaption>
-      </figure>`);
+        const [, title, text] = caption.match(/^\*\*(.+?)[.:]?\*\*\s*(.*)$/) || [null, alt, caption];
+        steps.push(`      <li class="step">
+        <div class="step__copy">
+          <span class="step__num">Step ${steps.length + 1}</span>
+          <h3 class="step__title">${esc(title)}</h3>
+          <p class="step__text">${inline(text)}</p>
+        </div>
+        <div class="slot${meta.mockup === 'phone' ? ' slot--phone' : ''}">${picture(dir, src, alt)}</div>
+      </li>`);
       });
     } else {
       // Any "### Title" sub-block becomes a disclosure with "#### Heading" lists.
@@ -105,38 +124,33 @@ ${body}
     }
   });
 
-  return `  <section class="block block--roomy" aria-labelledby="${id}">
-    <h2 class="block__title" id="${id}">${esc(sec.title)}</h2>
-    <div class="flow">
-${figures.join('\n')}
-    </div>
+  return `  <section class="block" aria-labelledby="${id}">
+${heading(sec, i)}
+    <ol class="steps">
+${steps.join('\n')}
+    </ol>
 ${disclosures.join('\n')}
   </section>`;
 }
 
-function renderTicket(t, done) {
-  // "#### KEY | Tag | Title"
+function renderTicket(t) {
+  // "#### KEY | Tag | Title" (KEY and Tag are optional)
   const [key, tag, ...rest] = t.title.split('|').map((x) => x.trim());
   const title = rest.join(' | ');
   const lines = stripComments(t.lines.join('\n')).split('\n').map((l) => l.trim());
   const steps = lines.filter((l) => /^\d+\.\s/.test(l)).map((l) => `            <li>${inline(l.replace(/^\d+\.\s/, ''))}</li>`);
   const text = paragraphs(lines.filter((l) => !/^\d+\.\s/.test(l)));
   const out = [];
-  out.push(`        <article class="ticket${done ? ' ticket--done' : ''}">`);
-  out.push(`          <div class="ticket__meta">${key ? `<span class="ticket__key">${esc(key)}</span>` : ''}<span class="tag${done ? '' : ' tag--accent'}">${esc(tag || '')}</span></div>`);
+  out.push('        <article class="ticket">');
+  if (key || tag) out.push(`          <div class="ticket__meta">${[key, tag].filter(Boolean).map(esc).join(' &middot; ')}</div>`);
   out.push(`          <h4 class="ticket__title">${esc(title)}</h4>`);
-  text.forEach((p, i) => {
-    // A paragraph that starts with a bold lead is the "why" note.
-    out.push(i > 0 && p.startsWith('**')
-      ? `          <p class="ticket__why">${inline(p)}</p>`
-      : `          <p class="ticket__text">${inline(p)}</p>`);
-  });
+  text.forEach((p) => out.push(`          <p class="ticket__text">${inline(p)}</p>`));
   if (steps.length) out.push(`          <ol class="ticket__steps">\n${steps.join('\n')}\n          </ol>`);
   out.push('        </article>');
   return out.join('\n');
 }
 
-function renderStatus(sec) {
+function renderStatus(sec, i) {
   const id = slugId(sec.title) + '-h';
   const parts = splitByHeading('### _intro\n' + sec.lines.join('\n'), '### ');
   const intro = parts.find((p) => p.title === '_intro');
@@ -146,11 +160,10 @@ function renderStatus(sec) {
 
   if (cols.length) {
     content = '    <div class="kanban">\n' + cols.map((col) => {
-      const done = /^done$/i.test(col.title);
       const tickets = splitByHeading('#### _\n' + col.lines.join('\n'), '#### ').filter((t) => t.title !== '_');
       return `      <section class="kanban__col" aria-label="${esc(col.title)}">
-        <h3 class="kanban__head">${esc(col.title)} <span class="kanban__count">${tickets.length}</span></h3>
-${tickets.map((t) => renderTicket(t, done)).join('\n')}
+        <h3 class="kanban__head">${esc(col.title)}</h3>
+${tickets.map(renderTicket).join('\n')}
       </section>`;
     }).join('\n') + '\n    </div>';
   } else {
@@ -174,7 +187,7 @@ ${tickets.map((t) => renderTicket(t, done)).join('\n')}
   // Roadmap list lines are not paragraphs; drop them from the lead.
   const lead = steps_free(leadHtml);
   return `  <section class="block" aria-labelledby="${id}">
-    <h2 class="block__title" id="${id}">${esc(sec.title)}</h2>
+${heading(sec, i)}
 ${lead}
 ${content}
   </section>`;
@@ -187,9 +200,9 @@ function steps_free(html) {
 
 function renderSection(sec, i, dir, meta) {
   const t = sec.title.toLowerCase();
-  if (t === 'flow' || t === 'how it works') return renderFlow(sec, dir, meta);
-  if (t.startsWith('status') || t === 'roadmap') return renderStatus(sec);
-  return renderText(sec, i === 0);
+  if (t === 'flow' || t === 'how it works') return renderFlow(sec, i, dir, meta);
+  if (t.startsWith('status') || t === 'roadmap') return renderStatus(sec, i);
+  return renderText(sec, i);
 }
 
 // ---------- page ----------
@@ -201,15 +214,22 @@ const SCROLL_JS = `(function () {
   var heads = Array.prototype.map.call(links, function (a) {
     return document.getElementById(a.getAttribute('href').slice(1));
   });
+  var bar = document.querySelector('.progress');
   function update() {
     var current = heads[0];
     heads.forEach(function (h) {
       if (h.getBoundingClientRect().top <= 140) current = h;
     });
+    var max = document.documentElement.scrollHeight - window.innerHeight;
+    var done = max > 0 ? Math.min(window.scrollY / max, 1) : 0;
+    if (max > 0 && done > 0.99) current = heads[heads.length - 1];
+    bar.style.transform = 'scaleX(' + done + ')';
     links.forEach(function (a) { a.removeAttribute('aria-current'); });
     map[current.id].setAttribute('aria-current', 'true');
   }
   window.addEventListener('scroll', update, { passive: true });
+  window.addEventListener('resize', update);
+  window.addEventListener('load', update);
   update();
 })();`;
 
@@ -218,6 +238,17 @@ function renderPage(meta, sections, dir) {
   const desc = esc(meta.description || meta.card_line || '');
   const toc = sections.map((s) => `      <li><a class="toc__link" href="#${slugId(s.title)}-h">${esc(s.title)}</a></li>`).join('\n');
   const blocks = sections.map((s, i) => renderSection(s, i, dir, meta)).join('\n\n');
+  const shots = (meta.hero || '').split(',').map((x) => x.trim()).filter(Boolean)
+    .map((src) => picture(dir, src, `${meta.title} screen`));
+  const hero = shots.length ? `    <figure class="hero-shot">
+      <div class="hero-shot__panel">${shots.join('')}</div>${meta.hero_caption ? `
+      <figcaption>${inline(meta.hero_caption)}</figcaption>` : ''}
+    </figure>\n` : '';
+  const tagline = meta.tagline ? `    <p class="detail__tagline">${inline(meta.tagline)}</p>\n` : '';
+  const demo = meta.demo ? `    <div class="demo">
+      <a class="demo__btn" href="${esc(meta.demo)}" target="_blank" rel="noopener">Try the demo <span aria-hidden="true">&nearr;</span></a>
+      <span class="demo__note">Opens in a new tab</span>
+    </div>\n` : '';
   return `<!doctype html>
 <!-- GENERATED by build.js from index.md. Edit index.md, then run: node build.js -->
 <html lang="en">
@@ -233,28 +264,28 @@ function renderPage(meta, sections, dir) {
 <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../styles.css">
 </head>
 <body>
+<div class="progress" aria-hidden="true"></div>
 <div class="page">
 
 <nav class="site-nav" aria-label="Main"></nav>
 
 <main class="detail">
-  <a class="back" href="../../index.html#case-studies">&larr; Back to Projects</a>
-  <h1 class="detail__title">${title}</h1>
-
-  <div class="detail__layout">
-  <nav class="toc" aria-label="On this page">
-    <div class="toc__label">On this page</div>
+  <div class="side">
+    <a class="back" href="../../index.html#case-studies">&larr; All projects</a>
+    <nav class="toc" aria-label="On this page">
     <ul class="toc__list">
 ${toc}
     </ul>
-  </nav>
+    </nav>
+${demo}  </div>
   <div class="detail__content">
+    <h1 class="detail__title">${title}</h1>
+${tagline}${hero}
 ${blocks}
-  </div>
   </div>
 </main>
 
