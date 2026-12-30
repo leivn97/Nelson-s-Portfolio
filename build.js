@@ -57,8 +57,7 @@ function paragraphs(lines) {
 // "01", "02"... above each section heading.
 function heading(sec, i) {
   const id = slugId(sec.title) + '-h';
-  return `    <span class="block__num" aria-hidden="true">${String(i + 1).padStart(2, '0')}</span>
-    <h2 class="block__title" id="${id}">${esc(sec.title)}</h2>`;
+  return `    <h2 class="block__title" id="${id}">${esc(sec.title)}</h2>`;
 }
 
 function renderText(sec, i) {
@@ -102,9 +101,10 @@ function renderFlow(sec, i, dir, meta) {
         // "**Step title** Step description"
         const [, alt, src, caption] = m;
         const [, title, text] = caption.match(/^\*\*(.+?)[.:]?\*\*\s*(.*)$/) || [null, alt, caption];
+        const num = steps.length + 1;
         steps.push({ items: [], html: (list) => `      <li class="step">
         <div class="step__copy">
-          <span class="step__num">Step ${steps.length + 1}</span>
+          <span class="step__num">Step ${num}</span>
           <h3 class="step__title">${esc(title)}</h3>
           <p class="step__text">${inline(text)}</p>${list}
         </div>

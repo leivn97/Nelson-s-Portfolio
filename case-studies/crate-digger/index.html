@@ -47,13 +47,11 @@
     </figure>
 
   <section class="block" aria-labelledby="overview-h">
-    <span class="block__num" aria-hidden="true">01</span>
     <h2 class="block__title" id="overview-h">Overview</h2>
     <p class="block__lead">Crate Digger is a mobile-first app for people who collect vinyl records, CDs and cassette tapes. Scan an album's barcode to see its key details and links to hear it on streaming platforms.</p>
   </section>
 
   <section class="block" aria-labelledby="problem-h">
-    <span class="block__num" aria-hidden="true">02</span>
     <h2 class="block__title" id="problem-h">Problem</h2>
     <p class="block__lead">When I was younger, I'd spend hours going up and down the aisles of local antique and record shops. I'd often discover albums that looked interesting, but depending on the store, there was either no listening station or it was always occupied.</p>
     <p class="block__lead">In order to listen to the songs on the album, I would need to open my phone, go to Spotify and manually type in the album name or artist, and if the album wasn't on there, I would repeat the process in another application.</p>
@@ -62,13 +60,12 @@
   </section>
 
   <section class="block" aria-labelledby="how-it-works-h">
-    <span class="block__num" aria-hidden="true">03</span>
     <h2 class="block__title" id="how-it-works-h">How It Works</h2>
     <p class="block__lead">These mockups are prototypes, not the final design. At this stage, I prioritized how the product works and where each component sits over visual polish.</p>
     <ol class="steps">
       <li class="step">
         <div class="step__copy">
-          <span class="step__num">Step 4</span>
+          <span class="step__num">Step 1</span>
           <h3 class="step__title">Open the scanner</h3>
           <p class="step__text">Start on the home screen and press the scan button to start the camera.</p>
         </div>
@@ -76,7 +73,7 @@
       </li>
       <li class="step">
         <div class="step__copy">
-          <span class="step__num">Step 4</span>
+          <span class="step__num">Step 2</span>
           <h3 class="step__title">Scan the barcode</h3>
           <p class="step__text">Capture the barcode of the physical media.</p>
         </div>
@@ -84,7 +81,7 @@
       </li>
       <li class="step">
         <div class="step__copy">
-          <span class="step__num">Step 4</span>
+          <span class="step__num">Step 3</span>
           <h3 class="step__title">Explore the album</h3>
           <p class="step__text">Tap each toggle to see more.</p>
           <dl class="step__list">
@@ -105,32 +102,26 @@
   </section>
 
   <section class="block" aria-labelledby="roadmap-h">
-    <span class="block__num" aria-hidden="true">04</span>
     <h2 class="block__title" id="roadmap-h">Roadmap</h2>
 
     <div class="kanban">
-      <section class="kanban__col" aria-label="Shipped">
-        <h3 class="kanban__head">Shipped</h3>
-        <article class="ticket">
-          <h4 class="ticket__title">Scanner screen</h4>
-        </article>
-        <article class="ticket">
-          <h4 class="ticket__title">Album page with tracklist and listen links</h4>
-        </article>
-      </section>
-      <section class="kanban__col" aria-label="In progress">
-        <h3 class="kanban__head">In progress</h3>
+      <section class="kanban__col" aria-label="Now">
+        <h3 class="kanban__head">Now</h3>
         <article class="ticket">
           <h4 class="ticket__title">Discogs API integration</h4>
           <p class="ticket__text">Replace the hardcoded albums with real data from Discogs, using the scanned barcode.</p>
         </article>
       </section>
-      <section class="kanban__col" aria-label="Up next">
-        <h3 class="kanban__head">Up next</h3>
+      <section class="kanban__col" aria-label="Next">
+        <h3 class="kanban__head">Next</h3>
         <article class="ticket">
           <h4 class="ticket__title">Manual lookup by catalog number</h4>
           <p class="ticket__text">Type the catalog number when a record has no barcode. It runs through the same Discogs lookup and points to the exact release, so reissues and imports are told apart.</p>
         </article>
+      </section>
+      <section class="kanban__col" aria-label="Later">
+        <h3 class="kanban__head">Later</h3>
+
       </section>
     </div>
   </section>

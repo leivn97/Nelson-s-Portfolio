@@ -44,18 +44,14 @@ These mockups are prototypes, not the final design. At this stage, I prioritized
 
 ## Roadmap
 
-### Shipped
-
-#### | | Scanner screen
-
-#### | | Album page with tracklist and listen links
-
-### In progress
+### Now
 
 #### | | Discogs API integration
 Replace the hardcoded albums with real data from Discogs, using the scanned barcode.
 
-### Up next
+### Next
 
 #### | | Manual lookup by catalog number
 Type the catalog number when a record has no barcode. It runs through the same Discogs lookup and points to the exact release, so reissues and imports are told apart.
+
+### Later
