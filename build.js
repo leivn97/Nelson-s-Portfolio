@@ -257,7 +257,7 @@ function renderPage(meta, sections, dir) {
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${title} | ${SITE}</title>
 <meta name="description" content="${desc}">
-<meta name="theme-color" content="#FFC83D">
+<meta name="theme-color" content="#2F5D50">
 <meta property="og:type" content="article">
 <meta property="og:title" content="${title} | ${SITE}">
 <meta property="og:description" content="${desc}">
@@ -308,13 +308,13 @@ function card(meta, dir, kind, base) {
   const thumbOk = meta.thumb && fs.existsSync(path.join(dir, meta.thumb));
   const thumb = thumbOk
     ? `<img src="${base}case-studies/${meta.slug}/${esc(meta.thumb)}" alt="${esc(meta.title)} screenshot">`
-    : 'Project thumbnail or screenshot';
+    : `${esc(meta.title)} screenshot`;
   return `      <article class="card">
         <div class="card__thumb">${thumb}</div>
         <div class="card__body">
           <h3 class="card__name">${esc(meta.title)}</h3>
           <p class="card__line">${esc(meta.card_line || '')}</p>
-          <a class="btn" href="${href}">View case study</a>
+          <a class="btn" href="${href}">View case study <span aria-hidden="true">&rarr;</span></a>
         </div>
       </article>`;
 }

@@ -5,73 +5,78 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Nelson's Portfolio</title>
 <meta name="description" content="Side projects designed to solve specific problems in my personal life, presented as case studies.">
-<meta name="theme-color" content="#FFC83D">
+<meta name="theme-color" content="#2F5D50">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Nelson's Portfolio">
 <meta property="og:description" content="Side projects designed to solve specific problems in my personal life, presented as case studies.">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Permanent+Marker&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:wght@400;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 <div class="page">
 
-<nav class="site-nav" aria-label="Main"></nav>
+<nav class="site-nav" aria-label="Main">
+  <a class="site-nav__brand" href="index.html">Nelson</a>
+</nav>
 
 <main class="home">
   <section class="hero">
-    <div class="hero__copy">
-      <h1 class="hero__title">Hi, I'm Nelson.<br>Welcome to my portfolio!</h1>
-      <p class="hero__lead">Everything here was designed and built to solve a problem in my life.</p>
-      <a class="cta" href="#case-studies">
-        <span>View Projects</span>
-        <svg class="cta__arrows" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <polyline points="5 3 12 8 19 3"/>
-          <polyline points="5 10 12 15 19 10"/>
-          <polyline points="5 17 12 22 19 17"/>
-        </svg>
-      </a>
-    </div>
+    <h1 class="hero__title">Hi, I'm Nelson.<br>Welcome to my portfolio!</h1>
+    <p class="hero__lead">Everything here was designed and built to solve a problem in my life.</p>
+    <a class="cta" href="#case-studies">View Projects <span aria-hidden="true">&darr;</span></a>
+  </section>
 
-    <div class="board" role="group" aria-label="Quick facts bulletin board">
-      <div class="note note--yellow">
-        <span class="note__pin" aria-hidden="true"></span>
-        <div class="note__label">Location</div>
-        <div class="note__value">Fort Lauderdale, FL</div>
-      </div>
-      <div class="note note--blue">
-        <span class="note__pin pin--teal" aria-hidden="true"></span>
-        <div class="note__label">LinkedIn</div>
-        <a class="note__value note__link" href="https://www.linkedin.com/in/nelson-leiva/">linkedin.com/in/<wbr>nelson-leiva</a>
-      </div>
-      <div class="note note--green note--wide">
-        <span class="note__pin pin--gold" aria-hidden="true"></span>
-        <div class="note__label">Certification</div>
-        <div class="note__value">Project Management Professional (PMP)</div>
-        <div class="note__meta">Project Management Institute · #3782695</div>
-      </div>
+  <section class="facts" aria-label="Quick facts">
+    <div class="fact">
+      <h2 class="fact__label">Location</h2>
+      <p class="fact__value">Fort Lauderdale, FL</p>
+    </div>
+    <div class="fact">
+      <h2 class="fact__label">Experience</h2>
+      <!-- TODO: replace [X] with your years of experience -->
+      <p class="fact__number">[X]</p>
+      <p class="fact__text">years in product</p>
+    </div>
+    <div class="fact">
+      <h2 class="fact__label">Certification</h2>
+      <dl class="fact__list">
+        <dt>Certification name</dt>
+        <dd>Project Management Professional (PMP)</dd>
+        <dd class="fact__issuer">Project Management Institute</dd>
+        <dt>Number</dt>
+        <dd>3782695</dd>
+      </dl>
+    </div>
+    <div class="fact">
+      <h2 class="fact__label">Social</h2>
+      <a class="fact__link" href="https://www.linkedin.com/in/nelson-leiva/">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>
+        LinkedIn
+      </a>
     </div>
   </section>
 
-  <svg class="wave" viewBox="0 0 1440 72" preserveAspectRatio="none" aria-hidden="true">
-    <path d="M0 36 C180 72 360 72 540 36 S900 0 1080 36 S1350 66 1440 48 V72 H0 Z"/>
-  </svg>
+  <figure class="motto">
+    <blockquote class="motto__quote">&ldquo;Indecision kills<br>momentum.&rdquo;</blockquote>
+    <figcaption class="motto__caption">A quote I stand by</figcaption>
+  </figure>
 
   <section class="section" id="case-studies" aria-labelledby="studies-h">
     <h2 class="section__title" id="studies-h">Projects</h2>
     <!-- Preview cards only. The main button above is the one way in.
          To add a real thumbnail, replace the text inside .card__thumb with:
          <img src="assets/crate-digger.jpg" alt="Crate Digger app screenshot"> -->
-    <div class="card-grid card-grid--three">
+    <div class="card-grid">
       <!-- cases:start (generated by build.js from case-studies/*/index.md) -->
       <article class="card">
-        <div class="card__thumb">Project thumbnail or screenshot</div>
+        <div class="card__thumb">Crate Digger screenshot</div>
         <div class="card__body">
           <h3 class="card__name">Crate Digger</h3>
           <p class="card__line">Scan a vinyl barcode and pull up the record details.</p>
-          <a class="btn" href="case-studies/crate-digger/index.html">View case study</a>
+          <a class="btn" href="case-studies/crate-digger/index.html">View case study <span aria-hidden="true">&rarr;</span></a>
         </div>
       </article>
       <!-- cases:end -->

@@ -4,7 +4,7 @@ A static portfolio site built with plain HTML and CSS. No build step, no framewo
 
 ## Files
 
-- `index.html`: Home page. Hero, bulletin board and the case study cards (between the `cases:start` / `cases:end` comments, generated).
+- `index.html`: Home page. Hero, quick-fact cards, quote and the case study cards (between the `cases:start` / `cases:end` comments, generated).
 - `case-studies/<name>/`: One folder per case study. `index.md` holds the content, `images/` holds that case study's pictures, and `index.html` is generated (do not edit it).
 - `case-studies/_template/`: Copy this folder to start a new case study. Folders starting with `_` are never built.
 - `build.js`: Builds the pages and cards from the `index.md` files. Needs Node, no installs.
@@ -41,7 +41,7 @@ A static portfolio site built with plain HTML and CSS. No build step, no framewo
 
 - All links are relative (no leading slash), so the site works at a project address like `/repo-name/`.
 - File names are lowercase with no spaces, because GitHub Pages is case sensitive.
-- Fonts (Space Grotesk, Inter, Permanent Marker) load from Google Fonts. Without a connection the site falls back to system fonts.
+- Fonts (Source Serif 4, Space Grotesk, Inter) load from Google Fonts. Without a connection the site falls back to system fonts.
 - Motion respects the "reduce motion" setting on the visitor's device.
 
 ## Preview locally
