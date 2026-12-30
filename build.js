@@ -83,23 +83,33 @@ function renderFlow(sec, i, dir, meta) {
   const parts = splitByHeading('### _intro\n' + sec.lines.join('\n'), '### ');
   const steps = [];
   const disclosures = [];
+  let lead = '';
 
   parts.forEach((part) => {
     if (part.title === '_intro') {
+      // Plain text in this section (not a step image) shows above the steps.
+      const text = stripComments(part.lines.join('\n')).split('\n').filter((l) => !/^(!\[|- )/.test(l.trim()));
+      lead = paragraphs(text).map((p) => `    <p class="block__lead">${inline(p)}</p>\n`).join('');
       stripComments(part.lines.join('\n')).split('\n').forEach((line) => {
+        // "- **Name** text" lines under a step become its sub-sections.
+        const item = line.trim().match(/^- \*\*(.+?)\*\*\s*(.*)$/);
+        if (item && steps.length) {
+          steps[steps.length - 1].items.push(item);
+          return;
+        }
         const m = line.trim().match(/^!\[(.*?)\]\((.*?)\)\s*(.*)$/);
         if (!m) return;
         // "**Step title** Step description"
         const [, alt, src, caption] = m;
         const [, title, text] = caption.match(/^\*\*(.+?)[.:]?\*\*\s*(.*)$/) || [null, alt, caption];
-        steps.push(`      <li class="step">
+        steps.push({ items: [], html: (list) => `      <li class="step">
         <div class="step__copy">
           <span class="step__num">Step ${steps.length + 1}</span>
           <h3 class="step__title">${esc(title)}</h3>
-          <p class="step__text">${inline(text)}</p>
+          <p class="step__text">${inline(text)}</p>${list}
         </div>
         <div class="slot${meta.mockup === 'phone' ? ' slot--phone' : ''}">${picture(dir, src, alt)}</div>
-      </li>`);
+      </li>` });
       });
     } else {
       // Any "### Title" sub-block becomes a disclosure with "#### Heading" lists.
@@ -126,8 +136,12 @@ ${body}
 
   return `  <section class="block" aria-labelledby="${id}">
 ${heading(sec, i)}
-    <ol class="steps">
-${steps.join('\n')}
+${lead}    <ol class="steps">
+${steps.map((s) => s.html(s.items.length ? `
+          <dl class="step__list">
+${s.items.map(([, name, desc]) => `            <dt>${esc(name)}</dt>
+            <dd>${inline(desc)}</dd>`).join('\n')}
+          </dl>` : '')).join('\n')}
     </ol>
 ${disclosures.join('\n')}
   </section>`;

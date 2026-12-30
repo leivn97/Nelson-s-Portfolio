@@ -449,6 +449,9 @@ html { scroll-behavior: smooth; }
 }
 .step__title { margin: 12px 0; font-size: 22px; }
 .step__text { margin: 0; font-size: 16px; line-height: 1.65; color: var(--muted); }
+.step__list { margin: 4px 0 0; font-size: 16px; line-height: 1.55; }
+.step__list dt { margin-top: 16px; font-weight: 700; }
+.step__list dd { margin: 4px 0 0; color: var(--muted); }
 .slot {
   width: 100%;
   aspect-ratio: 3 / 4;

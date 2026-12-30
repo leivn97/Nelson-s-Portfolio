@@ -4,8 +4,8 @@ slug: crate-digger
 order: 1
 status: published
 description: A mobile-first prototype that lets record shoppers scan a record in the shop and see its details, tracklist and listening links on one page.
-card_line: Scan a vinyl barcode and pull up the record details.
-thumb: images/thumb.jpg
+card_line: A mobile-first application designed to provide information about a music album.
+thumb: images/thumbnail.png
 mockup: phone
 tagline: A phone app that turns a record's barcode into its tracklist and places to listen.
 hero: images/scanner.png, images/album.png
@@ -29,12 +29,18 @@ I built Crate Digger to remove the manual searching and make discovering new mus
 
 ## How It Works
 
+These mockups are prototypes, not the final design. At this stage, I prioritized how the product works and where each component sits over visual polish.
+
 <!-- Add pictures to this folder's images/ folder, then point to them below.
      If the file does not exist yet, a gray placeholder showing the label text is used. -->
 
 ![Home screen](images/home.png) **Open the scanner** Start on the home screen and press the scan button to start the camera.
 ![Scanner screen](images/scanner.png) **Scan the barcode** Capture the barcode of the physical media.
-![Album screen](images/album.png) **Explore the album** Cover art, release year, label, genre, format, catalog number and tracklist by side, with listen links. Tap "Scan another" to keep digging.
+![Album screen](images/album.png) **Explore the album** Tap each toggle to see more.
+- **Details** Release year, label, genre, format and catalog number.
+- **Tracklist** The songs on the album, by side.
+- **Available to Listen On** Only the streaming platforms that carry the album.
+- **Scan** Press the scan button to open the scanner again.
 
 ## Roadmap
 
