@@ -7,7 +7,6 @@ description: A mobile-first prototype that lets record shoppers scan a record in
 card_line: A mobile-first application designed to provide information about a music album.
 thumb: images/thumbnail.png
 mockup: phone
-tagline: A phone app that turns a record's barcode into its tracklist and places to listen.
 hero: images/scanner.png, images/album.png
 hero_caption: From barcode to tracklist.
 demo: https://cratediggerapp.lovable.app
